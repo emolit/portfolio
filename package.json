@@ -1,0 +1,16 @@
+{
+  "name": "ivan-kuzhel-resume-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static one-page resume website for Ivan Kuzhel.",
+  "scripts": {
+    "dev": "npx serve .",
+    "start": "npx serve .",
+    "preview": "npx serve ."
+  },
+  "keywords": [
+    "resume",
+    "portfolio",
+    "static-site"
+  ]
+}

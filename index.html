@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кужель Иван - бизнес-аналитик</title>
+  <meta name="description" content="Одностраничное резюме Ивана Кужеля: бизнес-анализ, оптимизация процессов, SQL, Python, BI и автоматизация.">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18212b;
+      --muted: #5f6d7a;
+      --line: #dce5eb;
+      --paper: #f7fafb;
+      --panel: #ffffff;
+      --accent: #126d72;
+      --accent-2: #b85133;
+      --accent-3: #344e8a;
+      --soft: #e9f4f2;
+      --shadow: 0 18px 48px rgba(25, 38, 52, 0.12);
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+      animation: pageIn 700ms ease both;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .hero {
+      position: relative;
+      padding: 44px 20px 34px;
+      background:
+        linear-gradient(110deg, rgba(233, 244, 242, 0.95), rgba(255, 255, 255, 0.94) 52%, rgba(241, 235, 229, 0.96));
+      border-bottom: 1px solid var(--line);
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -18% -10% auto auto;
+      width: 430px;
+      height: 430px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(18, 109, 114, 0.14), rgba(18, 109, 114, 0));
+      animation: ambientFloat 9s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 120px;
+      background: linear-gradient(180deg, rgba(247, 250, 251, 0), var(--paper));
+      pointer-events: none;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, 100%);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 54px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: white;
+      letter-spacing: 0;
+      animation: markPop 720ms cubic-bezier(.18, .82, .28, 1.16) both;
+    }
+
+    .contacts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px 16px;
+    }
+
+    .contacts a,
+    .contacts span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.74fr);
+      gap: 34px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 0.97;
+      letter-spacing: 0;
+      animation: riseIn 720ms ease 80ms both;
+    }
+
+    .role {
+      max-width: 720px;
+      margin: 22px 0 0;
+      color: #28465a;
+      font-size: clamp(20px, 3vw, 30px);
+      font-weight: 700;
+      line-height: 1.18;
+      animation: riseIn 720ms ease 180ms both;
+    }
+
+    .summary {
+      max-width: 700px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+      animation: riseIn 720ms ease 280ms both;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+      animation: riseIn 720ms ease 380ms both;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1px solid var(--ink);
+      border-radius: 8px;
+      background: var(--ink);
+      color: white;
+      font-weight: 700;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .button:active {
+      transform: translateY(0);
+    }
+
+    .button.secondary {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .metric {
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px);
+      animation: riseIn 700ms ease both;
+    }
+
+    .metric:nth-child(1) {
+      animation-delay: 460ms;
+    }
+
+    .metric:nth-child(2) {
+      animation-delay: 540ms;
+    }
+
+    .metric:nth-child(3) {
+      animation-delay: 620ms;
+    }
+
+    .metric strong {
+      display: block;
+      color: var(--accent);
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .dashboard {
+      border: 1px solid rgba(220, 229, 235, 0.9);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      animation: panelIn 780ms ease 260ms both;
+    }
+
+    .visual-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .dashboard-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dots i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--line);
+    }
+
+    .dashboard-head span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .bars {
+      padding: 18px 18px 8px;
+    }
+
+    .bar {
+      display: grid;
+      grid-template-columns: 112px 1fr 34px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .track {
+      height: 9px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e6edf1;
+    }
+
+    .fill {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent);
+      width: var(--target, 0%);
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    .is-visible .fill,
+    .dashboard .fill {
+      animation: growBar 920ms cubic-bezier(.2, .72, .18, 1) 520ms forwards;
+    }
+
+    .fill.orange {
+      background: var(--accent-2);
+    }
+
+    .fill.blue {
+      background: var(--accent-3);
+    }
+
+    .dashboard-note {
+      margin: 0;
+      padding: 14px 18px 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .pdf-preview {
+      display: block;
+      width: 100%;
+      height: 210px;
+      border: 1px solid rgba(220, 229, 235, 0.95);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 12px 30px rgba(25, 38, 52, 0.08);
+      animation: panelIn 780ms ease 380ms both;
+    }
+
+    .pdf-fallback {
+      display: grid;
+      place-items: center;
+      height: 100%;
+      padding: 18px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 40px));
+      margin: 36px auto 64px;
+    }
+
+    .section {
+      padding: 30px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section:last-child {
+      border-bottom: 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 14px;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .section-lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .skill {
+      min-height: 180px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .skill:hover,
+    .job:hover,
+    .edu:hover {
+      transform: translateY(-4px);
+      border-color: rgba(18, 109, 114, 0.34);
+      box-shadow: 0 14px 34px rgba(25, 38, 52, 0.09);
+    }
+
+    .skill h3,
+    .job h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .skill p,
+    .job p,
+    .edu p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .job {
+      display: grid;
+      grid-template-columns: minmax(180px, 240px) 1fr;
+      gap: 24px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .date {
+      color: var(--accent-2);
+      font-weight: 800;
+    }
+
+    .company {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    ul {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    li + li {
+      margin-top: 7px;
+    }
+
+    .tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .chip {
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--panel);
+      color: #2d3d4c;
+      font-size: 14px;
+      font-weight: 650;
+      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+    }
+
+    .chip:hover {
+      transform: translateY(-2px);
+      border-color: rgba(184, 81, 51, 0.34);
+      background: #fff8f5;
+    }
+
+    .bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .edu {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .edu strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    footer {
+      padding: 24px 20px 36px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 620ms ease, transform 620ms ease;
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes pageIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes panelIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes growBar {
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    @keyframes markPop {
+      from {
+        opacity: 0;
+        transform: scale(0.82) rotate(-8deg);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+      }
+    }
+
+    @keyframes ambientFloat {
+      from {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      to {
+        transform: translate3d(-42px, 36px, 0) scale(1.12);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 1ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      .fill {
+        transform: scaleX(1);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .section-head,
+      .job,
+      .bottom {
+        grid-template-columns: 1fr;
+      }
+
+      .skills {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .dashboard {
+        max-width: 560px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding-top: 24px;
+      }
+
+      .topbar,
+      .contacts {
+        align-items: flex-start;
+        justify-content: flex-start;
+      }
+
+      .topbar {
+        flex-direction: column;
+        margin-bottom: 34px;
+      }
+
+      .metrics,
+      .skills {
+        grid-template-columns: 1fr;
+      }
+
+      .bar {
+        grid-template-columns: 88px 1fr 32px;
+      }
+
+      main {
+        width: min(100% - 28px, 1120px);
+        margin-top: 22px;
+      }
+
+      h1 {
+        font-size: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="wrap">
+        <div class="topbar">
+          <a class="brand" href="#top" aria-label="Кужель Иван">
+            <span class="mark">КИ</span>
+            <span>Кужель Иван</span>
+          </a>
+          <div class="contacts" aria-label="Контакты">
+            <a href="tel:+79017353810">+7 901 735-38-10</a>
+            <span>Москва</span>
+            <span>Гражданство: Казахстан</span>
+          </div>
+        </div>
+
+        <div class="hero-grid" id="top">
+          <div>
+            <p class="eyebrow">Бизнес-анализ и автоматизация процессов</p>
+            <h1>Кужель Иван</h1>
+            <p class="role">Бизнес-аналитик / аналитик по автоматизации бизнес-процессов</p>
+            <p class="summary">
+              Помогаю компаниям разбирать процессы учета затрат, выручки, резервов и коммерческих предложений,
+              находить ручные операции, формализовать требования и превращать хаос в прозрачную систему.
+            </p>
+            <div class="actions">
+              <a class="button" href="tel:+79017353810">Позвонить</a>
+              <a class="button secondary" href="резюме.pdf" target="_blank" rel="noreferrer">Открыть PDF</a>
+            </div>
+            <div class="metrics" aria-label="Краткие факты">
+              <div class="metric"><strong>2+</strong><span>года опыта</span></div>
+              <div class="metric"><strong>4</strong><span>отрасли в опыте</span></div>
+              <div class="metric"><strong>SQL</strong><span>данные и отчетность</span></div>
+            </div>
+          </div>
+
+          <aside class="visual-stack" aria-label="Фокус компетенций и превью резюме">
+            <div class="dashboard">
+              <div class="dashboard-head">
+                <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <span>Process analytics</span>
+              </div>
+              <div class="bars">
+                <div class="bar"><span>Требования</span><div class="track"><span class="fill" style="--target: 92%"></span></div><b>92</b></div>
+                <div class="bar"><span>SQL / данные</span><div class="track"><span class="fill orange" style="--target: 86%"></span></div><b>86</b></div>
+                <div class="bar"><span>Автоматизация</span><div class="track"><span class="fill blue" style="--target: 82%"></span></div><b>82</b></div>
+                <div class="bar"><span>Отчетность</span><div class="track"><span class="fill" style="--target: 88%"></span></div><b>88</b></div>
+              </div>
+              <p class="dashboard-note">
+                Фокус: стандартизация операций, снижение ручного труда, контроль расхождений и понятные задачи для доработок.
+              </p>
+            </div>
+            <object class="pdf-preview" data="резюме.pdf#toolbar=0&navpanes=0&scrollbar=0" type="application/pdf">
+              <a class="pdf-fallback" href="резюме.pdf" target="_blank" rel="noreferrer">Открыть исходное резюме в PDF</a>
+            </object>
+          </aside>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" aria-labelledby="profile-title">
+        <div class="section-head">
+          <h2 id="profile-title">Профиль</h2>
+          <p class="section-lead">
+            Практический опыт в консалтинге, банке, ритейле и автомобильном бизнесе. Комбинирую бизнес-анализ
+            с техническим стеком: SQL, Python, BI/мониторинг и веб-технологии.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="skills-title">
+        <div class="section-head">
+          <h2 id="skills-title">Навыки</h2>
+          <p class="section-lead">Ключевые зоны, с которыми работаю в проектах оптимизации и автоматизации.</p>
+        </div>
+        <div class="skills">
+          <article class="skill">
+            <h3>Бизнес-анализ</h3>
+            <p>Сбор и структурирование требований, описание процессов, выявление узких мест, постановка задач.</p>
+          </article>
+          <article class="skill">
+            <h3>Оптимизация процессов</h3>
+            <p>Учет затрат, выручки и резервов, стандартизация операций, снижение ручного труда.</p>
+          </article>
+          <article class="skill">
+            <h3>Данные и отчетность</h3>
+            <p>Excel, SQL, MS SQL Server, ClickHouse, анализ расхождений и проверка корректности расчетов.</p>
+          </article>
+          <article class="skill">
+            <h3>Технический стек</h3>
+            <p>Python, FastAPI, Django, SQLAlchemy, JavaScript, TypeScript, Node.js, React, Ubuntu Linux.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="experience-title">
+        <div class="section-head">
+          <h2 id="experience-title">Опыт</h2>
+          <p class="section-lead">Роли, где требовались аналитика, согласование изменений и улучшение операционной прозрачности.</p>
+        </div>
+        <div class="timeline">
+          <article class="job">
+            <div>
+              <div class="date">Июнь 2025 - февраль 2026</div>
+              <span class="company">Hyundai Auto Almaty, автомобильный бизнес</span>
+            </div>
+            <div>
+              <h3>Бизнес-аналитик / специалист по оптимизации бизнес-процессов</h3>
+              <ul>
+                <li>Проанализировал процесс формирования коммерческих предложений: стоимость, комплектации, услуги и условия сделки.</li>
+                <li>Выявил ручные операции и потенциальные ошибки при подготовке документов для клиентов.</li>
+                <li>Улучшал шаблоны КП и структуру данных для менеджеров по продажам.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="job">
+            <div>
+              <div class="date">Декабрь 2024 - июнь 2025</div>
+              <span class="company">MAGNUM, ТОО, розничная торговля</span>
+            </div>
+            <div>
+              <h3>Специалист по оптимизации процессов</h3>
+              <ul>
+                <li>Анализировал процессы учета затрат и выручки в розничной сети.</li>
+                <li>Выявлял причины расхождений и участки для стандартизации.</li>
+                <li>Готовил предложения для повышения точности отчетности и прозрачности показателей.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="job">
+            <div>
+              <div class="date">Апрель 2024 - сентябрь 2024</div>
+              <span class="company">Bereke Bank, финансовый сектор</span>
+            </div>
+            <div>
+              <h3>Аналитик по бизнес-процессам</h3>
+              <ul>
+                <li>Проводил анализ данных и текущих бизнес-процессов в банковской среде.</li>
+                <li>Помогал находить расхождения, неэффективные операции и зоны для автоматизации.</li>
+                <li>Взаимодействовал с внутренними заказчиками, финансовыми и операционными подразделениями.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="job">
+            <div>
+              <div class="date">Апрель 2023 - февраль 2024</div>
+              <span class="company">KPMG, Казахстан</span>
+            </div>
+            <div>
+              <h3>Бизнес-аналитик / консультант по оптимизации бизнес-процессов</h3>
+              <ul>
+                <li>Оптимизировал процессы учета затрат, выручки и резервов.</li>
+                <li>Собирал требования от внутренних заказчиков и заинтересованных сторон.</li>
+                <li>Работал с отчетностью и Excel-моделями для проверки расчетов и управленческого учета.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="tech-title">
+        <div class="section-head">
+          <h2 id="tech-title">Технологии</h2>
+          <p class="section-lead">Инструменты из резюме, которые поддерживают аналитическую и техническую часть работы.</p>
+        </div>
+        <div class="tech">
+          <span class="chip">SQL</span>
+          <span class="chip">MS SQL Server</span>
+          <span class="chip">ClickHouse</span>
+          <span class="chip">Excel</span>
+          <span class="chip">Python</span>
+          <span class="chip">FastAPI</span>
+          <span class="chip">Django</span>
+          <span class="chip">SQLAlchemy</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">TypeScript</span>
+          <span class="chip">Node.js</span>
+          <span class="chip">React</span>
+          <span class="chip">Prometheus</span>
+          <span class="chip">Grafana</span>
+          <span class="chip">Ubuntu Linux</span>
+          <span class="chip">AI/ML</span>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="education-title">
+        <div class="section-head">
+          <h2 id="education-title">Образование</h2>
+          <p class="section-lead">База в прикладной математике и информатике плюс рабочий опыт в бизнес-среде.</p>
+        </div>
+        <div class="bottom">
+          <div class="edu">
+            <strong>МГТУ им. Н.Э. Баумана, Москва</strong>
+            <p>ИУ, Прикладная математика и информатика. Неоконченное высшее, 2027.</p>
+          </div>
+          <div class="edu">
+            <strong>Языки и формат</strong>
+            <p>Русский - родной. Полная занятость, офисный формат. Не готов к переезду и командировкам.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Сделано как одностраничная версия резюме. Исходный PDF лежит рядом с этой страницей.
+    </footer>
+  </div>
+  <script>
+    const animatedItems = document.querySelectorAll(".section, .skill, .job, .chip, .edu");
+
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.14,
+        rootMargin: "0px 0px -8% 0px"
+      });
+
+      animatedItems.forEach((item, index) => {
+        item.classList.add("reveal");
+        item.style.transitionDelay = `${Math.min(index * 28, 220)}ms`;
+        revealObserver.observe(item);
+      });
+    } else {
+      animatedItems.forEach((item) => item.classList.add("is-visible"));
+    }
+  </script>
+</body>
+</html>
